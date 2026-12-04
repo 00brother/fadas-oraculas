@@ -5,23 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fadas Oracularistas | Tarot e Oráculos</title>
     
-    <!-- Fontes do Google -->
+    <!-- Fontes Elegantes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- Ícones (FontAwesome) -->
+    <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* VARIÁVEIS DE CORES (Baseadas na sua logo) */
+        /* --- VARIÁVEIS DO TEMA --- */
         :root {
-            --roxo-escuro: #2e084a;
-            --roxo-medio: #4b1582;
+            --roxo-fundo: #1a0530;
+            --roxo-medio: #320b5c;
             --dourado: #d4af37;
-            --dourado-claro: #f3c64b;
+            --dourado-brilho: #f8d56e;
             --lilas: #c7a8f2;
             --branco: #ffffff;
+            --texto-suave: #e0d4f5;
             --fonte-titulo: 'Cinzel', serif;
             --fonte-texto: 'Montserrat', sans-serif;
         }
@@ -30,39 +31,46 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--roxo-escuro);
+            background-color: var(--roxo-fundo);
             color: var(--branco);
             font-family: var(--fonte-texto);
             overflow-x: hidden;
+            line-height: 1.6;
+            /* Fundo com estrelas sutis */
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #d4af37, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 120px, #c7a8f2, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
         }
 
         /* --- TELA DE CARREGAMENTO --- */
         #preloader {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background-color: var(--roxo-escuro);
+            inset: 0;
+            background-color: var(--roxo-fundo);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.8s ease;
+            transition: opacity 0.8s ease, visibility 0.8s;
         }
 
         #preloader img {
-            width: 250px;
-            max-width: 80%;
-            animation: pulsarLogo 2s infinite alternate;
+            width: 280px;
+            max-width: 85%;
+            animation: brilhoLogo 2s infinite alternate;
         }
 
-        @keyframes pulsarLogo {
-            0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2)); }
-            100% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6)); }
+        @keyframes brilhoLogo {
+            0% { transform: scale(0.95); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3)); }
+            100% { transform: scale(1.05); filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8)); }
         }
 
         /* --- HEADER --- */
@@ -70,152 +78,330 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 5%;
-            background: rgba(46, 8, 74, 0.9);
+            padding: 15px 5%;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(26, 5, 48, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s;
         }
 
         header img {
-            height: 60px;
+            height: 55px;
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
         }
+
+        nav { display: flex; gap: 20px; }
 
         nav a {
             color: var(--branco);
             text-decoration: none;
-            margin-left: 20px;
             font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             transition: color 0.3s;
         }
 
-        nav a:hover {
-            color: var(--dourado);
-        }
+        nav a:hover { color: var(--dourado); }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO --- */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
-            background: radial-gradient(circle at center, var(--roxo-medio) 0%, var(--roxo-escuro) 70%);
+            padding: 120px 20px 60px;
+            background: radial-gradient(circle at center, rgba(50, 11, 92, 0.8) 0%, var(--roxo-fundo) 70%);
         }
 
         .hero h1 {
             font-family: var(--fonte-titulo);
-            font-size: 3rem;
-            color: var(--dourado-claro);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--dourado-brilho);
             margin-bottom: 20px;
-            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            animation: fadeInDown 1s ease;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 650px;
             margin-bottom: 40px;
-            color: var(--lilas);
-            line-height: 1.6;
+            color: var(--texto-suave);
+            animation: fadeInUp 1s ease 0.3s both;
         }
 
-        /* --- BOTÃO WHATSAPP --- */
-        .btn-whatsapp {
-            background: linear-gradient(45deg, var(--dourado), var(--dourado-claro));
-            color: var(--roxo-escuro);
-            padding: 15px 40px;
+        .btn-principal {
+            background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-brilho) 100%);
+            color: var(--roxo-fundo);
+            padding: 16px 40px;
             border-radius: 50px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 1.1rem;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1s ease 0.6s both;
         }
 
-        .btn-whatsapp:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+        .btn-principal:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+        }
+
+        /* --- CONTAINER GERAL --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .titulo-secao {
+            font-family: var(--fonte-titulo);
+            color: var(--dourado);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .titulo-secao::after {
+            content: '✦';
+            display: block;
+            color: var(--lilas);
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* --- COMO FUNCIONA --- */
+        .como-funciona { background-color: rgba(50, 11, 92, 0.3); }
+        
+        .passos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .passo-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .passo-card:hover {
+            border-color: var(--dourado);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .passo-numero {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 6rem;
+            font-family: var(--fonte-titulo);
+            color: rgba(212, 175, 55, 0.05);
+            font-weight: bold;
+            z-index: 0;
+        }
+
+        .passo-card i {
+            font-size: 2.5rem;
+            color: var(--lilas);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .passo-card h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--dourado-brilho);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .passo-card p {
+            font-size: 0.95rem;
+            color: var(--texto-suave);
+            position: relative;
+            z-index: 1;
         }
 
         /* --- SERVIÇOS --- */
-        .servicos {
-            padding: 100px 5%;
-            text-align: center;
-            background-color: var(--roxo-escuro);
-        }
-
-        .servicos h2 {
-            font-family: var(--fonte-titulo);
-            color: var(--dourado);
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-        }
-
         .grid-servicos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
         .card-servico {
-            background: rgba(75, 21, 130, 0.3);
+            background: linear-gradient(145deg, rgba(50, 11, 92, 0.8), rgba(26, 5, 48, 0.9));
             border: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 40px 20px;
-            border-radius: 15px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
             transition: 0.4s;
         }
 
         .card-servico:hover {
             border-color: var(--dourado);
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
         }
 
         .card-servico i {
-            font-size: 3rem;
-            color: var(--lilas);
+            font-size: 2.5rem;
+            color: var(--dourado);
             margin-bottom: 20px;
         }
 
         .card-servico h3 {
             font-family: var(--fonte-titulo);
-            color: var(--dourado-claro);
+            color: var(--branco);
             margin-bottom: 15px;
+            font-size: 1.4rem;
         }
 
         .card-servico p {
-            color: #ddd;
-            font-size: 0.9rem;
-            line-height: 1.5;
+            color: var(--texto-suave);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
         }
 
-        /* --- BOTÃO FLUTUANTE WHATSAPP --- */
+        .btn-secundario {
+            display: inline-block;
+            color: var(--dourado);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--dourado);
+            padding-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-secundario:hover {
+            color: var(--dourado-brilho);
+            letter-spacing: 1px;
+        }
+
+        /* --- FAQ (Perguntas Frequentes) --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            transition: 0.3s;
+        }
+
+        details[open] {
+            border-color: var(--dourado);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dourado-brilho);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--lilas);
+            transition: 0.3s;
+        }
+
+        details[open] summary::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+        details p {
+            margin-top: 15px;
+            color: var(--texto-suave);
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #120321;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--texto-suave);
+            font-size: 0.85rem;
+        }
+
+        footer .redes-sociais {
+            margin-top: 15px;
+        }
+
+        footer .redes-sociais a {
+            color: var(--lilas);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        footer .redes-sociais a:hover {
+            color: var(--dourado);
+        }
+
+        /* --- BOTÃO FLUTUANTE --- */
         .whatsapp-float {
             position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 40px;
-            right: 40px;
-            background-color: #25d366;
+            width: 65px;
+            height: 65px;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
             color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 3px #999;
-            z-index: 1000;
+            border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
             text-decoration: none;
-            animation: flutuar 2s ease-in-out infinite;
+            transition: 0.3s;
+            animation: flutuar 2.5s ease-in-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
         }
 
         @keyframes flutuar {
@@ -224,22 +410,42 @@
             100% { transform: translateY(0); }
         }
 
-        /* --- FOOTER --- */
-        footer {
-            text-align: center;
-            padding: 30px;
-            background-color: #1f0433;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-            font-size: 0.8rem;
-            color: var(--lilas);
+        /* --- ANIMAÇÕES DE SCROLL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
         }
 
-        /* Responsividade Mobile */
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVIDADE (CELULAR) --- */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            header img { height: 40px; }
-            nav { display: none; } /* Esconde o menu no celular para simplificar */
-            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
+            header { padding: 12px 5%; }
+            header img { height: 45px; }
+            nav { display: none; } /* Esconde menu no celular para não quebrar */
+            
+            .hero { padding-top: 100px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .btn-principal { width: 100%; justify-content: center; }
+
+            .container { padding: 60px 20px; }
+            
+            .passos-grid, .grid-servicos { 
+                grid-template-columns: 1fr; /* Uma coluna no celular */
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 30px;
+                bottom: 20px;
+                right: 20px;
+            }
         }
     </style>
 </head>
@@ -247,89 +453,166 @@
 
     <!-- TELA DE CARREGAMENTO -->
     <div id="preloader">
-        <!-- SUBSTITUA O "src" ABAIXO PELO CAMINHO DA SUA IMAGEM DA LOGO -->
+        <!-- Certifique-se que a imagem está na mesma pasta com o nome logo.png -->
         <img src="logo.png" alt="Fadas Oracularistas Logo">
     </div>
 
     <!-- HEADER -->
     <header>
-        <!-- SUBSTITUA O "src" ABAIXO PELO CAMINHO DA SUA IMAGEM DA LOGO -->
         <img src="logo.png" alt="Fadas Oracularistas">
         <nav>
-            <a href="#home">Início</a>
-            <a href="#servicos">Consultas</a>
-            <a href="https://wa.me/5511999999999" target="_blank">Contato</a>
+            <a href="#inicio">Início</a>
+            <a href="#como-funciona">Como Funciona</a>
+            <a href="#consultas">Consultas</a>
+            <a href="#faq">Dúvidas</a>
         </nav>
     </header>
 
     <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <h1>Descubra os Caminhos do Seu Destino</h1>
-        <p>Consultas de Tarot e Oráculos personalizadas. Conecte-se com sua intuição e encontre as respostas que tanto procura com as Fadas Oracularistas.</p>
+    <section class="hero" id="inicio">
+        <h1>Desvende os Mistérios do Seu Destino</h1>
+        <p>Consultas de Tarot e Oráculos personalizadas. Conecte-se com sua intuição e encontre as respostas que tanto procura. Um espaço seguro para acolher suas dúvidas e iluminar seus caminhos.</p>
         
-        <!-- SUBSTITUA O NÚMERO ABAIXO PELO SEU NÚMERO DO WHATSAPP (COM DDD E 55) -->
-        <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta." class="btn-whatsapp" target="_blank">
-            <i class="fab fa-whatsapp"></i> Agendar Consulta
+        <!-- SUBSTITUA O NÚMERO ABAIXO PELO SEU (55 + DDD + Número) -->
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta." class="btn-principal" target="_blank">
+            <i class="fab fa-whatsapp"></i> Agendar Minha Consulta
         </a>
     </section>
 
+    <!-- COMO FUNCIONA -->
+    <section class="como-funciona" id="como-funciona">
+        <div class="container">
+            <h2 class="titulo-secao reveal">Como Funciona o Atendimento</h2>
+            <div class="passos-grid">
+                
+                <div class="passo-card reveal">
+                    <div class="passo-numero">1</div>
+                    <i class="fa-solid fa-hand-pointer"></i>
+                    <h3>Escolha a Consulta</h3>
+                    <p>Navegue pelas opções de leituras disponíveis e escolha a que mais ressoa com a sua necessidade atual.</p>
+                </div>
+
+                <div class="passo-card reveal">
+                    <div class="passo-numero">2</div>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3>Agende pelo WhatsApp</h3>
+                    <p>Clique no botão de contato. Você será direcionado(a) para o WhatsApp para alinharmos o horário e a forma de pagamento.</p>
+                </div>
+
+                <div class="passo-card reveal">
+                    <div class="passo-numero">3</div>
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <h3>Receba sua Leitura</h3>
+                    <p>A leitura é realizada de forma sigilosa e você recebe o áudio ou texto detalhado com todas as orientações do oráculo.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- SERVIÇOS -->
-    <section class="servicos" id="servicos">
-        <h2>Nossas Consultas</h2>
-        <div class="grid-servicos">
-            
-            <div class="card-servico">
-                <i class="fa-solid fa-moon"></i>
-                <h3>Tarot Tradicional</h3>
-                <p>Orientações profundas sobre amor, carreira e espiritualidade através das cartas.</p>
-            </div>
+    <section id="consultas">
+        <div class="container">
+            <h2 class="titulo-secao reveal">Nossas Consultas</h2>
+            <div class="grid-servicos">
+                
+                <div class="card-servico reveal">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>Tarot Tradicional</h3>
+                    <p>Orientações profundas sobre amor, carreira e espiritualidade. Ideal para momentos de grandes decisões.</p>
+                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+Tarot+Tradicional." target="_blank" class="btn-secundario">Saber Mais</a>
+                </div>
 
-            <div class="card-servico">
-                <i class="fa-solid fa-star"></i>
-                <h3>Baralho Cigano</h3>
-                <p>Respostas rápidas e diretas para dúvidas do dia a dia e decisões importantes.</p>
-            </div>
+                <div class="card-servico reveal">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>Baralho Cigano</h3>
+                    <p>Respostas rápidas, diretas e objetivas para dúvidas do dia a dia, focando em prazos e movimentos.</p>
+                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+Baralho+Cigano." target="_blank" class="btn-secundario">Saber Mais</a>
+                </div>
 
-            <div class="card-servico">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <h3>Mesa Radionica / Magia</h3>
-                <p>Trabalhos energéticos focados em desbloqueio, prosperidade e proteção.</p>
-            </div>
+                <div class="card-servico reveal">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h3>Mesa Quântica</h3>
+                    <p>Trabalhos energéticos focados em desbloqueio financeiro, prosperidade, limpeza espiritual e proteção.</p>
+                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+a+Mesa+Qu%C3%A2ntica." target="_blank" class="btn-secundario">Saber Mais</a>
+                </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background-color: rgba(50, 11, 92, 0.2);">
+        <div class="container">
+            <h2 class="titulo-secao reveal">Perguntas Frequentes</h2>
+            <div class="faq-container reveal">
+                
+                <details>
+                    <summary>A consulta é presencial ou online?</summary>
+                    <p>Todas as consultas são realizadas de forma 100% online. O atendimento é feito por áudio ou texto via WhatsApp, garantindo conforto e sigilo para você de onde estiver.</p>
+                </details>
+
+                <details>
+                    <summary>Como recebo a minha leitura?</summary>
+                    <p>Após o pagamento e a realização da leitura no horário agendado, eu envio um áudio detalhado (ou texto, se preferir) explicando tudo o que as cartas revelaram.</p>
+                </details>
+
+                <details>
+                    <summary>O sigilo é garantido?</summary>
+                    <p>Com certeza. O sigilo absoluto é um dos pilares do meu trabalho. Nada do que for conversado ou revelado na consulta será compartilhado com terceiros.</p>
+                </details>
+
+                <details>
+                    <summary>Quais são as formas de pagamento?</summary>
+                    <p>Aceito Pix, transferência bancária ou link de cartão de crédito. O pagamento é realizado antes da leitura para garantir a reserva do seu horário.</p>
+                </details>
+
+            </div>
         </div>
     </section>
 
     <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Vim+pelo+site+e+gostaria+de+saber+mais." class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Vim+pelo+site+e+gostaria+de+tirar+uma+d%C3%BAvida." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2023 Fadas Oracularistas. Todos os direitos reservados.</p>
-        <p>Desenvolvido com magia e intuição.</p>
+        <div class="container" style="padding: 0;">
+            <img src="logo.png" alt="Fadas Oracularistas" style="height: 60px; margin-bottom: 15px; opacity: 0.7;">
+            <p>&copy; 2023 Fadas Oracularistas. Todos os direitos reservados.</p>
+            <div class="redes-sociais">
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
     </footer>
 
-    <!-- SCRIPT DE CARREGAMENTO -->
+    <!-- SCRIPT -->
     <script>
-        // Esconde o preloader após o carregamento da página
+        // 1. Remover Preloader
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
             preloader.style.opacity = '0';
-            setTimeout(() => {
-                preloader.style.display = 'none';
-            }, 800); // Tempo igual ao da transição no CSS
+            preloader.style.visibility = 'hidden';
         });
 
-        // Rolagem suave para links internos
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+        // 2. Animação de Scroll (Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // Distância para ativar a animação
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Chama ao carregar a página também
     </script>
 
 </body>
