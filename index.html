@@ -40,7 +40,6 @@
             font-family: var(--fonte-texto);
             overflow-x: hidden;
             line-height: 1.6;
-            /* Fundo com estrelas sutis */
             background-image: 
                 radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
                 radial-gradient(1px 1px at 40px 70px, #d4af37, rgba(0,0,0,0)),
@@ -159,6 +158,29 @@
         .btn-principal:hover {
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+        }
+
+        /* --- LOGO DESTAQUE NO MEIO --- */
+        .logo-destaque {
+            padding: 60px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(199, 168, 242, 0.05) 0%, transparent 60%);
+        }
+
+        .logo-destaque img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.6));
+            animation: brilhoLogoGrande 3s infinite alternate;
+        }
+
+        @keyframes brilhoLogoGrande {
+            0% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4)); transform: scale(1); }
+            100% { filter: drop-shadow(0 0 60px rgba(212, 175, 55, 0.8)); transform: scale(1.02); }
         }
 
         /* --- CONTAINER GERAL --- */
@@ -303,7 +325,7 @@
             letter-spacing: 1px;
         }
 
-        /* --- FAQ (Perguntas Frequentes) --- */
+        /* --- FAQ --- */
         .faq-container {
             max-width: 800px;
             margin: 0 auto;
@@ -426,7 +448,7 @@
         @media (max-width: 768px) {
             header { padding: 12px 5%; }
             header img { height: 45px; }
-            nav { display: none; } /* Esconde menu no celular para não quebrar */
+            nav { display: none; }
             
             .hero { padding-top: 100px; }
             .hero h1 { font-size: 2.2rem; }
@@ -435,8 +457,12 @@
 
             .container { padding: 60px 20px; }
             
+            .logo-destaque img {
+                max-width: 90%; /* Ajuste para a logo ficar grande mas não vazar no celular */
+            }
+
             .passos-grid, .grid-servicos { 
-                grid-template-columns: 1fr; /* Uma coluna no celular */
+                grid-template-columns: 1fr; 
             }
 
             .whatsapp-float {
@@ -453,7 +479,6 @@
 
     <!-- TELA DE CARREGAMENTO -->
     <div id="preloader">
-        <!-- Certifique-se que a imagem está na mesma pasta com o nome logo.png -->
         <img src="logo.png" alt="Fadas Oracularistas Logo">
     </div>
 
@@ -473,10 +498,15 @@
         <h1>Desvende os Mistérios do Seu Destino</h1>
         <p>Consultas de Tarot e Oráculos personalizadas. Conecte-se com sua intuição e encontre as respostas que tanto procura. Um espaço seguro para acolher suas dúvidas e iluminar seus caminhos.</p>
         
-        <!-- SUBSTITUA O NÚMERO ABAIXO PELO SEU (55 + DDD + Número) -->
-        <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta." class="btn-principal" target="_blank">
+        <!-- Número do WhatsApp Atualizado -->
+        <a href="https://wa.me/554391391519?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta." class="btn-principal" target="_blank">
             <i class="fab fa-whatsapp"></i> Agendar Minha Consulta
         </a>
+    </section>
+
+    <!-- LOGO NO MEIO DO SITE (BEM GRANDE) -->
+    <section class="logo-destaque">
+        <img src="logo.png" alt="Fadas Oracularistas">
     </section>
 
     <!-- COMO FUNCIONA -->
@@ -520,21 +550,21 @@
                     <i class="fa-solid fa-moon"></i>
                     <h3>Tarot Tradicional</h3>
                     <p>Orientações profundas sobre amor, carreira e espiritualidade. Ideal para momentos de grandes decisões.</p>
-                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+Tarot+Tradicional." target="_blank" class="btn-secundario">Saber Mais</a>
+                    <a href="https://wa.me/554391391519?text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+Tarot+Tradicional." target="_blank" class="btn-secundario">Saber Mais</a>
                 </div>
 
                 <div class="card-servico reveal">
                     <i class="fa-solid fa-star"></i>
                     <h3>Baralho Cigano</h3>
                     <p>Respostas rápidas, diretas e objetivas para dúvidas do dia a dia, focando em prazos e movimentos.</p>
-                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+Baralho+Cigano." target="_blank" class="btn-secundario">Saber Mais</a>
+                    <a href="https://wa.me/554391391519?text=Ol%C3%A1%21+Quero+saber+mais+sobre+o+Baralho+Cigano." target="_blank" class="btn-secundario">Saber Mais</a>
                 </div>
 
                 <div class="card-servico reveal">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
                     <h3>Mesa Quântica</h3>
                     <p>Trabalhos energéticos focados em desbloqueio financeiro, prosperidade, limpeza espiritual e proteção.</p>
-                    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Quero+saber+mais+sobre+a+Mesa+Qu%C3%A2ntica." target="_blank" class="btn-secundario">Saber Mais</a>
+                    <a href="https://wa.me/554391391519?text=Ol%C3%A1%21+Quero+saber+mais+sobre+a+Mesa+Qu%C3%A2ntica." target="_blank" class="btn-secundario">Saber Mais</a>
                 </div>
 
             </div>
@@ -572,7 +602,7 @@
     </section>
 
     <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21+Vim+pelo+site+e+gostaria+de+tirar+uma+d%C3%BAvida." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <a href="https://wa.me/554391391519?text=Ol%C3%A1%21+Vim+pelo+site+e+gostaria+de+tirar+uma+d%C3%BAvida." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -583,7 +613,8 @@
             <p>&copy; 2023 Fadas Oracularistas. Todos os direitos reservados.</p>
             <div class="redes-sociais">
                 <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <!-- Número do WhatsApp Atualizado -->
+                <a href="https://wa.me/554391391519" target="_blank"><i class="fab fa-whatsapp"></i></a>
                 <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
             </div>
         </div>
@@ -591,11 +622,17 @@
 
     <!-- SCRIPT -->
     <script>
-        // 1. Remover Preloader
-        window.addEventListener('load', () => {
-            const preloader = document.getElementById('preloader');
-            preloader.style.opacity = '0';
-            preloader.style.visibility = 'hidden';
+        // 1. Tela de Carregamento com Tempo Exato de 4 Segundos
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                
+                // Espera a transição do CSS terminar (0.8s) para esconder completamente
+                setTimeout(() => {
+                    preloader.style.visibility = 'hidden';
+                }, 800); 
+            }, 4000); // 4000 milissegundos = 4 segundos
         });
 
         // 2. Animação de Scroll (Reveal)
@@ -604,7 +641,7 @@
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100; // Distância para ativar a animação
+                var elementVisible = 100;
 
                 if (elementTop < windowHeight - elementVisible) {
                     reveals[i].classList.add("active");
